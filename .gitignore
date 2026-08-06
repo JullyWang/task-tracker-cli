@@ -1,6 +1,11 @@
 # Python cache
 __pycache__/
 
+# Build
+build/
+dist/
+*.egg-info/
+
 # Test
 .pytest_cache/
 
