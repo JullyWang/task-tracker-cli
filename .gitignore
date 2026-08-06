@@ -4,6 +4,8 @@ __pycache__/
 # Test
 .pytest_cache/
 
+# Virtual environment
+.tasktracker
 
 # IDE
 .vscode/
