@@ -26,8 +26,6 @@ def menu():
             if choice == "1":
                 name = input("Task name: ")
                 tag = input("Tag (done/not done/in progress): ")
- 
-                data = read_data()
 
                 add_task(DB_FILE, name, tag)
 
