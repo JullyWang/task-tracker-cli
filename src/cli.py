@@ -22,18 +22,30 @@ def menu():
 
         try:
             if choice == "1":
-                add_task()
+                name = input("Task name: ")
+                tag = input("Tag (done/not done/in progress): ")
+ 
+                data = read_data()
+
+                add_task(name, tag)
 
             elif choice == "2":
-                update_task()
+                task_name = input("Task name: ")
+                field = input("Field to update (name/tag): ")
+
+                update_task(task_name)
 
             elif choice == "3":
+                task_name = input("Task name: ")
+
                 delete_task()
 
             elif choice == "4":
                 list_tasks()
 
             elif choice == "5":
+                choose_tag = input("Choose tag (done/not done/in progress): ")
+                
                 list_tasks_by_tag()
 
             elif choice == "6":

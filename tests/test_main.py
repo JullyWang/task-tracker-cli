@@ -1,4 +1,4 @@
-from src.main import ensure_file, read_data
+from src.main import ensure_file, read_data, add_task
 import os
 
 class TestFile:
@@ -16,3 +16,6 @@ class TestFile:
             assert data == {}
         else:
             assert data == read_data()
+
+
+

@@ -27,9 +27,9 @@ def write_data(data):
         json.dump(data, file, indent=4)
 
 
-def add_task():
-    name = input("Task name: ")
-    tag = input("Tag (done/not done/in progress): ")
+def add_task(task_name, tag):
+    name = task_name.strip()
+    tag = tag.strip()
 
     if tag not in VALID_TAGS:
         print("[DEBUG] Invalid tag.")
@@ -50,16 +50,16 @@ def add_task():
     print("Task added.")
 
 
-def update_task():
-    task_name = input("Task name: ")
+def update_task(task_name, field):
+    name = task_name.strip()
 
     data = read_data()
 
-    if task_name not in data:
+    if name not in data:
         print("[DEBUG] Task not found.")
         return
 
-    field = input("Field to update (name/tag): ")
+    field = field.strip()
 
     if field not in ["name", "tag"]:
         print("[DEBUG] Invalid field.")
@@ -83,16 +83,16 @@ def update_task():
     print("Task updated.")
 
 
-def delete_task():
-    task_name = input("Task name: ")
+def delete_task(task_name):
+    
+    name = task_name.strip()
 
     data = read_data()
 
-    if task_name in data:
-        del data[task_name]
+    if name in data:
+        del data[name]
         write_data(data)
-        print(f"Deleted task {data[task_name]}")
-        return
+        print(f"Deleted task {data[name]}")
     else:
         print("[DEBUG] Task not found.")
 
@@ -102,20 +102,20 @@ def list_tasks():
 
     if not data:
         print("No task.")
-        return
 
 
     for k, v in data.items():
         print(
             f'Task Name: {k} | Tag: {data[k]["tag"]}'
         )
-        return
+        
 
 
-def list_tasks_by_tag():
-    choose_tag = input("Choose tag (done/not done/in progress): ")
+def list_tasks_by_tag(choose_tag):
     
-    if choose_tag not in VALID_TAGS:
+    tag = choose_tag.strip()
+
+    if tag not in VALID_TAGS:
             print("[DEBUG] Invalid tag.")
             raise ValueError("Invalid tag")
 
@@ -126,7 +126,7 @@ def list_tasks_by_tag():
         return
 
     for k, v in data.items():
-        if data[k]['tag'] == choose_tag:
+        if data[k]['tag'] == tag:
             print(f'Task Name: {k} ')
 
     
