@@ -1,4 +1,5 @@
-from main import (
+from pathlib import Path
+from service import (
     add_task,
     update_task,
     delete_task,
@@ -6,6 +7,7 @@ from main import (
     list_tasks_by_tag
 )
 
+DB_FILE = Path("data/db.json")
 
 def menu():
     while True:
@@ -27,26 +29,26 @@ def menu():
  
                 data = read_data()
 
-                add_task(name, tag)
+                add_task(DB_FILE, name, tag)
 
             elif choice == "2":
                 task_name = input("Task name: ")
                 field = input("Field to update (name/tag): ")
 
-                update_task(task_name)
+                update_task(DB_FILE, task_name)
 
             elif choice == "3":
                 task_name = input("Task name: ")
 
-                delete_task()
+                delete_task(DB_FILE, task_name)
 
             elif choice == "4":
-                list_tasks()
+                list_tasks(DB_FILE)
 
             elif choice == "5":
                 choose_tag = input("Choose tag (done/not done/in progress): ")
-                
-                list_tasks_by_tag()
+
+                list_tasks_by_tag(DB_FILE, choose_tag)
 
             elif choice == "6":
                 print("Goodbye.")
