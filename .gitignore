@@ -1,0 +1,16 @@
+# Python cache
+__pycache__/
+
+# Test
+.pytest_cache/
+
+
+# IDE
+.vscode/
+.idea/
+
+# macOS
+.DS_Store
+
+# my_optional
+data/db.json
