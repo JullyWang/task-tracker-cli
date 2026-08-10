@@ -20,7 +20,6 @@ class TestBehavior:
         assert data["1"]["status"] == "todo"
         assert "createAt" in data["1"]
 
-
     def test_add_task_strips_input(self, tmp_path):
         path = tmp_path / "tasks.json"
         path.write_text("{}")
@@ -35,18 +34,20 @@ class TestBehavior:
     def test_add_task_generates_next_id(self, tmp_path):
         path = tmp_path / "tasks.json"
         path.write_text(
-            json.dumps({
-                "1": {
-                    "description": "Existing task",
-                    "status": "todo",
-                    "createAt": "01/01/2026 10:00:00"
-                },
-                "2": {
-                    "description": "Another task",
-                    "status": "done",
-                    "createAt": "01/01/2026 11:00:00"
+            json.dumps(
+                {
+                    "1": {
+                        "description": "Existing task",
+                        "status": "todo",
+                        "createAt": "01/01/2026 10:00:00",
+                    },
+                    "2": {
+                        "description": "Another task",
+                        "status": "done",
+                        "createAt": "01/01/2026 11:00:00",
+                    },
                 }
-            })
+            )
         )
 
         add_task(path, "New task", "todo")
