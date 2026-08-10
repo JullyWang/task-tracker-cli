@@ -97,3 +97,18 @@ class TestException:
 
             with pytest.raises(TypeError, match="Invalid description"):
                 update_task("fake.json", "1", "description", 123)
+
+    def test_update_task_cannot_update_create_at(self):
+        data = {
+            "1": {
+                "description": "Learn Python",
+                "status": "todo",
+                "createAt": "10/08/2026 10:00:00",
+            }
+        }
+
+        with patch("service.read_file", return_value=data), \
+            patch("service.write_file"):
+
+            with pytest.raises(AttributeError, match="Invalid field"):
+                update_task("fake.json", "1", "createAt", "11/08/2026 10:00:00")
