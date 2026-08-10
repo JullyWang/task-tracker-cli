@@ -6,7 +6,9 @@ requires-python = ">=3.11"
 
 [project.optional-dependencies]
 dev = [
-    "pytest>=8.0"
+    "pytest>=8.0",
+    "ruff",
+    "pre-commit"
 ]
 
 [tool.pytest.ini_options]
@@ -15,3 +17,9 @@ pythonpath = ["src"]
 
 [project.scripts]
 task = "cli:menu"
+
+[tool.ruff]
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "F"]
