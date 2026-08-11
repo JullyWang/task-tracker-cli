@@ -1,112 +1,136 @@
-from storage import read_data, write_data
+from datetime import datetime
+from storage import read_file, write_file
 
 
-VALID_TAGS = {
+VALID_STATUS = {
     "done",
-    "not done",
+    "todo",
     "in progress",
 }
 
-def add_task(path, task_name, tag):
-    name = task_name.strip()
-    tag = tag.strip()
 
-    if tag not in VALID_TAGS:
-        print("[DEBUG] Invalid tag.")
-        raise ValueError("Invalid tag")
+def add_task(path, description, status):
+    # usr input
+    description = description.strip()
+    status = status.strip()
 
-    data = read_data(path)
+    # validate input
+    if status not in VALID_STATUS:
+        print("[DEBUG] Invalid status.")
+        raise ValueError("Invalid status")
 
-    if name in data:
-        print("[DEBUG] Task existed.")
-        return
-    else:
-        data[name] = {
-            "tag": tag
-        }
+    # read data
+    data = read_file(path)
 
-    write_data(path, data)
+    # calculate task_id
+    task_id = max(map(int, data.keys()), default=0) + 1
 
-    print("Task added.")
+    # add task
+    data[task_id] = {
+        "description": description,
+        "status": status,
+        "createAt": datetime.now().strftime("%d/%m/%Y %H:%M:%S"),
+    }
+
+    # write json
+    write_file(path, data)
 
 
-def update_task(path, task_name, field):
-    name = task_name.strip()
-
-    data = read_data(path)
-
-    if name not in data:
-        print("[DEBUG] Task not found.")
-        return
-
+def update_task(path, task_id, field, new_value):
+    # usr input
+    task_id = task_id
     field = field.strip()
 
-    if field not in ["name", "tag"]:
+    # read data
+    data = read_file(path)
+
+    # validate task_id input
+    if task_id not in data:
+        print("[DEBUG] Task not found.")
+        raise AttributeError("Id not found.")
+
+    # validate field input
+    if field not in data[task_id].keys():
         print("[DEBUG] Invalid field.")
         raise ValueError("Invalid field")
 
-    new_value = input("New value: ")
+    # validate new_value input
+    if field == "status":
+        if new_value not in VALID_STATUS:
+            print("[DEBUG] Invalid status.")
+            raise ValueError("Invalid status")
+    elif field == "description":
+        if not isinstance(new_value, str):
+            print("[DEBUG] Invalid description.")
+            raise TypeError("Invalid description")
+    elif field == "createAt":
+        print("[DEBUG] Cannot edit meta data.")
+        raise AttributeError("Invalid field")
 
-    if not isinstance(new_value, str):
-        print("[DEBUG] Input must be string.")
-        raise TypeError("Input must be string")
+    value = new_value.strip()
 
-    if field == "tag":
-        if new_value not in VALID_TAGS:
-            print("[DEBUG] Invalid tag.")
-            raise ValueError("Invalid tag")
+    data[str(task_id)][field] = value
+    data[str(task_id)]["updateAt"] = datetime.now().strftime("%d/%m/%Y %H:%M:%S")
 
-    data[task_name][field] = new_value
-
-    write_data(path, data)
-
-    print("Task updated.")
+    write_file(path, data)
 
 
-def delete_task(path, task_name):
-    
-    name = task_name.strip()
+def delete_task(path, task_id):
+    # search by task id
+    if not task_id.isdigit():
+        raise ValueError("Task id must be integer.")
 
-    data = read_data(path)
+    # read data
+    data = read_file(path)
 
-    if name in data:
-        del data[name]
-        write_data(path, data)
-        print(f"Deleted task {data[name]}")
-    else:
+    if task_id not in data:
         print("[DEBUG] Task not found.")
+        return
+
+    description = data[task_id]["description"]
+    del data[task_id]
+    write_file(path, data)
+
+    print(f"Deleted task {task_id}: {description}")
 
 
 def list_tasks(path):
-    data = read_data(path)
-
-    if not data:
-        print("No task.")
-
-
-    for k, v in data.items():
-        print(
-            f'Task Name: {k} | Tag: {data[k]["tag"]}'
-        )
-        
-
-
-def list_tasks_by_tag(path, choose_tag):
-    
-    tag = choose_tag.strip()
-
-    if tag not in VALID_TAGS:
-            print("[DEBUG] Invalid tag.")
-            raise ValueError("Invalid tag")
-
-    data = read_data(path)
+    # read data
+    data = read_file(path)
 
     if not data:
         print("No task.")
         return
 
     for k, v in data.items():
-        if data[k]['tag'] == tag:
-            print(f'Task Name: {k} ')
+        if not data[k]["updateAt"]:
+            print(
+                f"Task ID: {k} | Description: {data[k]['description']}"
+                f" | Tag: {data[k]['tag']}"
+                f" | Create At: {data[k]['createAt']}"
+            )
+        else:
+            print(
+                f"Task ID: {k} | Description: {data[k]['description']}"
+                f" | Tag: {data[k]['tag']}"
+                f" | Create At: {data[k]['createAt']}"
+                f" | Update At: {data[k]['updateAt']}"
+            )
 
-    
+
+def list_tasks_by_status(path, choose_status):
+    status = choose_status.strip()
+
+    if status not in VALID_STATUS:
+        print("[DEBUG] Invalid status.")
+        raise ValueError("Invalid status")
+
+    data = read_file(path)
+
+    if not data:
+        print("No task.")
+        return
+
+    for k, v in data.items():
+        if data[k]["status"] == status:
+            print(f"Task Name: {data[k]['description']} ")

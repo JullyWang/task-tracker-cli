@@ -1,15 +1,14 @@
 from pathlib import Path
-from service import (
-    add_task,
-    update_task,
-    delete_task,
-    list_tasks,
-    list_tasks_by_tag
-)
+from storage import ensure_file
+from service import add_task, update_task, delete_task, list_tasks, list_tasks_by_tag
 
 DB_FILE = Path("data/db.json")
 
+
 def menu():
+    # validate file existance
+    ensure_file()
+
     while True:
         print()
         print("===== TASK CLI =====")
@@ -24,29 +23,34 @@ def menu():
 
         try:
             if choice == "1":
-                name = input("Task name: ")
-                tag = input("Tag (done/not done/in progress): ")
+                description = input("Task name: ")
+                status = input("Tag (done/in progress): ")
 
-                add_task(DB_FILE, name, tag)
+                add_task(DB_FILE, description, status)
+
+                print("Task added.")
 
             elif choice == "2":
-                task_name = input("Task name: ")
-                field = input("Field to update (name/tag): ")
+                task_id = input("Task id: ")
+                field = input("Field to update (description/status): ")
+                new_value = input("New value: ")
 
-                update_task(DB_FILE, task_name)
+                update_task(DB_FILE, task_id, field, new_value)
+
+                print("Task updated.")
 
             elif choice == "3":
-                task_name = input("Task name: ")
+                task_id = input("Task id: ")
 
-                delete_task(DB_FILE, task_name)
+                delete_task(DB_FILE, task_id)
 
             elif choice == "4":
                 list_tasks(DB_FILE)
 
             elif choice == "5":
-                choose_tag = input("Choose tag (done/not done/in progress): ")
+                choose_status = input("Choose status (done/in progress): ")
 
-                list_tasks_by_tag(DB_FILE, choose_tag)
+                list_tasks_by_tag(DB_FILE, choose_status)
 
             elif choice == "6":
                 print("Goodbye.")
