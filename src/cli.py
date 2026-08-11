@@ -1,13 +1,13 @@
 from pathlib import Path
 from storage import ensure_file
-from service import add_task, update_task, delete_task, list_tasks, list_tasks_by_tag
+from service import add_task, update_task, delete_task, list_tasks, list_tasks_by_status
 
 DB_FILE = Path("data/db.json")
 
 
 def menu():
     # validate file existance
-    ensure_file()
+    ensure_file(DB_FILE)
 
     while True:
         print()
@@ -16,7 +16,7 @@ def menu():
         print("2. Update Task")
         print("3. Delete Task")
         print("4. View Tasks")
-        print("5. View Tasks by Tag")
+        print("5. View Tasks by Status")
         print("6. Exit")
 
         choice = input("Choose: ")
@@ -50,7 +50,7 @@ def menu():
             elif choice == "5":
                 choose_status = input("Choose status (done/in progress): ")
 
-                list_tasks_by_tag(DB_FILE, choose_status)
+                list_tasks_by_status(DB_FILE, choose_status)
 
             elif choice == "6":
                 print("Goodbye.")
