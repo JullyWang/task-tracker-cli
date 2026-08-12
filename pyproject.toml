@@ -17,6 +17,7 @@ pythonpath = ["src"]
 
 [project.scripts]
 task = "cli:menu"
+task-cli = "argparse_cli:main"
 
 [tool.ruff]
 line-length = 88
