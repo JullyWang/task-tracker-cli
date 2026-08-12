@@ -61,7 +61,7 @@ class TestBehavior:
 
         captured = capsys.readouterr()
 
-        assert captured.out == ""
+        assert captured.out == "No task with status: done was found.\n"
 
 
 class TestException:

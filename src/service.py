@@ -12,7 +12,6 @@ def add_task(path, description, status):
 
     # validate input
     if status not in VALID_STATUS:
-        print("[DEBUG] Invalid status.")
         raise ValueError("Invalid status")
 
     # read data
@@ -128,5 +127,7 @@ def list_tasks_by_status(path, choose_status):
         return
 
     for k, v in data.items():
-        if data[k]["status"] == status:
+        if status in data[k]["status"]:
             print(f"Task Name: {data[k]['description']} ")
+        else:
+            print(f"No task with status: {status} was found.")
