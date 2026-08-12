@@ -6,7 +6,7 @@ def test_list_tasks_with_update_at(capsys):
     data = {
         "1": {
             "description": "Learn Python",
-            "tag": "study",
+            "status": "done",
             "createAt": "10/08/2026 10:00:00",
             "updateAt": "11/08/2026 09:00:00",
         }
@@ -19,7 +19,7 @@ def test_list_tasks_with_update_at(capsys):
 
     assert (
         "Task ID: 1 | Description: Learn Python"
-        " | Tag: study | Create At: 10/08/2026 10:00:00"
+        " | Status: done | Create At: 10/08/2026 10:00:00"
         " | Update At: 11/08/2026 09:00:00"
     ) in captured.out
 
@@ -28,7 +28,7 @@ def test_list_tasks_without_update_at(capsys):
     data = {
         "1": {
             "description": "Learn Python",
-            "tag": "study",
+            "status": "study",
             "createAt": "10/08/2026 10:00:00",
             "updateAt": "",
         }
@@ -41,7 +41,7 @@ def test_list_tasks_without_update_at(capsys):
 
     assert (
         "Task ID: 1 | Description: Learn Python"
-        " | Tag: study | Create At: 10/08/2026 10:00:00"
+        " | Status: study | Create At: 10/08/2026 10:00:00"
     ) in captured.out
 
     assert "Update At:" not in captured.out

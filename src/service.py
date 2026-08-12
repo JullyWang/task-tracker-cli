@@ -2,11 +2,7 @@ from datetime import datetime
 from storage import read_file, write_file
 
 
-VALID_STATUS = {
-    "done",
-    "todo",
-    "in progress",
-}
+VALID_STATUS = {"done", "todo", "in progress"}
 
 
 def add_task(path, description, status):
@@ -103,16 +99,16 @@ def list_tasks(path):
         return
 
     for k, v in data.items():
-        if not data[k]["updateAt"]:
+        if "updateAt" not in data[k]:
             print(
                 f"Task ID: {k} | Description: {data[k]['description']}"
-                f" | Tag: {data[k]['tag']}"
+                f" | Status: {data[k]['status']}"
                 f" | Create At: {data[k]['createAt']}"
             )
         else:
             print(
                 f"Task ID: {k} | Description: {data[k]['description']}"
-                f" | Tag: {data[k]['tag']}"
+                f" | Status: {data[k]['status']}"
                 f" | Create At: {data[k]['createAt']}"
                 f" | Update At: {data[k]['updateAt']}"
             )
