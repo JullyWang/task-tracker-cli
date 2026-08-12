@@ -28,7 +28,7 @@ def build_parser():
     )
     add_parser.add_argument(
         "status",
-        choices=["done", "inprogress"],
+        choices=["done", "in progress", "todo"],
         help="Task status",
     )
 
