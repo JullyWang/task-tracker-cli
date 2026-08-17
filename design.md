@@ -76,7 +76,7 @@ The task ID therefore serves both as the unique identifier of a task and as the 
 <!-- TODO -->
 
 ## 7. Project Structure
-
+```text
 task-tracker/
 ├── README.md
 ├── data
@@ -97,7 +97,7 @@ task-tracker/
     ├── test_main_dispatch_cli.py
     ├── test_storage.py
     └── test_update_task.py
-
+```
 ## 8. Design Decisions
 
 <!-- TODO -->
