@@ -2,7 +2,7 @@ from datetime import datetime
 from storage import read_file, write_file
 
 
-VALID_STATUS = {"done", "todo", "in progress"}
+VALID_STATUS = {"done", "todo", "in-progress"}
 
 
 def add_task(path, description, status):
