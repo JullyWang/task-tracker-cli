@@ -30,7 +30,6 @@ def test_list_tasks_without_update_at(capsys):
             "description": "Learn Python",
             "status": "study",
             "createAt": "10/08/2026 10:00:00",
-            "updateAt": "",
         }
     }
 
